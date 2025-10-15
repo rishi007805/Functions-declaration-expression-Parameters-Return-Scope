@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Function Types and Scope Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    .result {
+      background: #fff;
+      padding: 15px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      font-size: 1.1em;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Functions and Scope Demo</h1>
+
+  <div class="result" id="output">Click the button to run the functions.</div>
+  <button onclick="runDemo()">Run Demo</button>
+
+  <script>
+    
+    function add(a, b) {
+      return a + b;
+    }
+
+    const multiply = function (a, b) {
+      return a * b;
+    };
+
+    const subtract = (a, b) => a - b;
+
+    function calculateArea(length, width) {
+      return length * width;
+    }
+
+    let globalVar = "I'm a global variable";
+
+    function scopeExample() {
+      let localVar = "I'm a local variable";
+      return `Inside function: ${globalVar}, ${localVar}`;
+    }
+
+    function runDemo() {
+      let result = "";
+
+      
+      result += `Addition (5 + 3): ${add(5, 3)}<br>`;
+      result += `Multiplication (5 * 3): ${multiply(5, 3)}<br>`;
+      result += `Subtraction (5 - 3): ${subtract(5, 3)}<br>`;
+      result += `Area (4 x 6): ${calculateArea(4, 6)}<br>`;
+
+      result += `<br><strong>Scope Demo:</strong><br>`;
+      result += scopeExample() + "<br>";
+
+      try {
+        result += `Accessing localVar outside function: ${localVar}`;
+      } catch (e) {
+        result += `Error accessing localVar: ${e.message}`;
+      }
+
+      document.getElementById("output").innerHTML = result;
+    }
+  </script>
+</body>
+</html>
